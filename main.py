@@ -11,6 +11,10 @@ LINE = "I typed 'tell mom I lo\u2014' and my phone died, so now my last words ar
 
 
 def main():
+    if not 1 <= len(LINE) <= 140:
+        raise SystemExit(f"line is {len(LINE)} characters, gate needs 1-140")
+    if LINE != LINE.strip() or "\n" in LINE:
+        raise SystemExit("line must be a single line with no surrounding whitespace")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
